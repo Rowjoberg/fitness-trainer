@@ -1,0 +1,1 @@
+"""Workout scheduling (placeholder module)."""
