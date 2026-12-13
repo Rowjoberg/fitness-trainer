@@ -32,6 +32,7 @@ log = logging.getLogger(__name__)
 __all__ = [
     "DiscordWebhookError",
     "EmbedField",
+    "ValidationError",
     "PayloadTooLargeError",
     "WebhookConfigError",
     "WorkoutPayload",

@@ -213,8 +213,13 @@ def run_once(
     except WebhookConfigError as exc:
         log.error("webhook not configured: %s", exc)
         return EXIT_CONFIG_ERROR
-    except Exception:
-        log.exception("send failed; state not updated so the next run retries")
+    except Exception as exc:
+        # Arbitrary transport/client exception text or tracebacks may embed the
+        # configured webhook URL. Log only the exception type, never its message.
+        log.error(
+            "send failed (%s); state not updated so the next run retries",
+            type(exc).__name__,
+        )
         return EXIT_SEND_FAILED
 
     record_sent(path, workout.date)

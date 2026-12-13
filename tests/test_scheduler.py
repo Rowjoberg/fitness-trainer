@@ -103,6 +103,20 @@ def test_run_once_send_failure_exits_nonzero_and_allows_retry(settings, tmp_path
     assert len(sender.calls) == 2
 
 
+def test_run_once_does_not_log_exception_text_that_may_contain_webhook(settings, caplog):
+    secret_url = "https://discord.test/api/webhooks/123456/secret-token"
+    settings.discord_webhook_url = secret_url
+    sender = RecordingSender(fail_with=RuntimeError(f"request failed: {secret_url}"))
+
+    with caplog.at_level(logging.ERROR, logger="fitness_trainer.scheduler"):
+        rc = scheduler.run_once(date(2025, 1, 6), settings=settings, sender=sender)
+
+    assert rc == scheduler.EXIT_SEND_FAILED
+    assert "RuntimeError" in caplog.text
+    assert secret_url not in caplog.text
+    assert "secret-token" not in caplog.text
+
+
 def test_run_once_missing_webhook_url_is_config_error(settings):
     # No DISCORD_WEBHOOK_URL in env; the default sender must fail as a config error.
     assert scheduler.run_once(date(2025, 1, 6), settings=settings) == scheduler.EXIT_CONFIG_ERROR
