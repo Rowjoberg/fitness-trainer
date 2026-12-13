@@ -15,4 +15,4 @@ fmt:
 	uv run ruff check . --fix
 
 run:
-	uv run fitness-trainer
+	uv run fitness-trainer run-once

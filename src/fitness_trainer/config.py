@@ -23,6 +23,10 @@ class Settings(BaseSettings):
     timezone: str = "Australia/Sydney"
     program_profile: str = "default"
     log_level: str = "INFO"
+    #: Local time (HH:MM) at which the ``schedule`` command fires daily.
+    schedule_time: str = "07:00"
+    #: JSON file recording the last successfully sent date (dedupe state).
+    state_file: str = "state.json"
 
 
 @lru_cache
